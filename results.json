@@ -1,0 +1,33 @@
+{
+  "question": "Can a tuned gradient-boosting model on radiomics-style 3D features stay more accurate than a lightweight neural-style slice-sequence model when lung-nodule CT volumes are perturbed to mimic a different scanner?",
+  "method": "NoduleMNIST3D official split (train+val used as training data, CV for tuning); both models trained on clean + 2 randomly scanner-perturbed copies; evaluated on the official test split after a fixed simulated shift (blur, noise, gain, offset).",
+  "dataset": {
+    "name": "NoduleMNIST3D (MedMNIST v2, LIDC-IDRI)",
+    "source_url": "https://zenodo.org/records/6496656/files/nodulemnist3d.npz",
+    "n_rows": 1633,
+    "n_train": 1323,
+    "n_test": 310,
+    "same_as_paper": false,
+    "baseline_is_papers_method": false
+  },
+  "metric_name": "ROC-AUC on scanner-shifted test split",
+  "higher_is_better": true,
+  "baseline": "sklearn MLPClassifier on the 28 axial slices (7x7 pooled) as a sequence vector; stand-in for a lightweight CNN-LSTM; small CV random search.",
+  "improved": "LightGBM on hand-built 3D radiomics-style features, tuned by CV random search with the same number of draws.",
+  "metrics": {
+    "baseline_score": 0.795922256097561,
+    "baseline_score_std": 0.003960821562447033,
+    "baseline_clean_auc": 0.8009400406504065,
+    "baseline_clean_auc_std": 0.0035783958386695854,
+    "baseline_accuracy_shifted": 0.7978494623655914,
+    "baseline_accuracy_shifted_std": 0.0030413194889744055,
+    "improved_score": 0.8726710704607047,
+    "improved_score_std": 0.002088860007523775,
+    "improved_clean_auc": 0.8970613143631435,
+    "improved_clean_auc_std": 0.0010060640557686717,
+    "improved_accuracy_shifted": 0.8526881720430107,
+    "improved_accuracy_shifted_std": 0.0030413194889744055,
+    "improvement": 0.07674881436314374
+  },
+  "notes": "Official test split is ~19% of the data. Train+val merged for training/CV. Shift parameters are fixed a priori, not tuned. MLP is not a true CNN-LSTM; results on 28^3 volumes may not transfer to full-resolution CT. Seeds 42-44 vary model randomness only; the test set is small so AUC differences can be within noise."
+}
