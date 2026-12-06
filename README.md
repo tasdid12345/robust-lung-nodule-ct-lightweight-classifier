@@ -24,6 +24,30 @@ python analysis.py
 ## Results
 Results are written to `results.json` (and a chart to `figures/`).
 
+## Results (latest run)
+
+On NoduleMNIST3D under a simulated scanner shift, a standard slice-sequence MLP (a stand-in for a CNN-LSTM) reached ROC-AUC 0.796, while LightGBM on hand-built 3D radiomics-style features reached 0.873 on the same held-out test split.
+
+| Metric | Value |
+|---|---|
+| baseline_score | 0.7959 |
+| baseline_score_std | 0.003961 |
+| baseline_clean_auc | 0.8009 |
+| baseline_clean_auc_std | 0.003578 |
+| baseline_accuracy_shifted | 0.7978 |
+| baseline_accuracy_shifted_std | 0.003041 |
+| improved_score | 0.8727 |
+| improved_score_std | 0.002089 |
+| improved_clean_auc | 0.8971 |
+| improved_clean_auc_std | 0.001006 |
+| improved_accuracy_shifted | 0.8527 |
+| improved_accuracy_shifted_std | 0.003041 |
+| improvement | 0.07675 |
+
+Run on 2026-12-06. Full output: [results.json](results.json) · [run.log](run.log)
+
+Notes: Official test split is ~19% of the data. Train+val merged for training/CV. Shift parameters are fixed a priori, not tuned. MLP is not a true CNN-LSTM; results on 28^3 volumes may not transfer to full-resolution CT. Seeds 42-44 vary model randomness only; the test set is small so AUC differences can be within noise.
+
 ## Reference
 
 This project is motivated by the following paper:
